@@ -18,17 +18,16 @@
           }
         );
 
-      # Update these on each tagged release (CI updates hashes).
+      # Precompiled GitHub release assets — no Rust compilation on the VPS.
       version = "1.0.0";
       release = {
         x86_64-linux = {
           url = "https://github.com/Greenstorm5417/sscafs/releases/download/v${version}/ssh-chat-server-x86_64-linux.tar.gz";
-          # Placeholder until v1.0.0 assets are published; CI release summary prints real SRI hashes.
-          hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
+          hash = "sha256-jRLe5ucUrjAZoduZEQzJXOaLGU4YwUJZBR+t2pHqslQ=";
         };
         aarch64-linux = {
           url = "https://github.com/Greenstorm5417/sscafs/releases/download/v${version}/ssh-chat-server-aarch64-linux.tar.gz";
-          hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
+          hash = "sha256-opUJPqPTrBmzfahn5HmBKzBVGwr6eTAhL2ET9hlmsi4=";
         };
       };
     in {
@@ -40,17 +39,23 @@
             inherit (release.${system}) url hash;
           };
           sourceRoot = ".";
-          dontUnpack = false;
+
+          # Patch the Ubuntu-built ELF for NixOS (no Rust rebuild).
+          nativeBuildInputs = [ pkgs.autoPatchelfHook ];
+          buildInputs = [ pkgs.stdenv.cc.cc.lib ];
+
           installPhase = ''
             runHook preInstall
             mkdir -p $out/bin
             install -Dm755 ssh-chat-server $out/bin/ssh-chat-server
             runHook postInstall
           '';
+
           meta = {
             description = "sscafs — simple SSH chat and file server";
             mainProgram = "ssh-chat-server";
             platforms = supportedSystems;
+            sourceProvenance = [ pkgs.lib.sourceTypes.binaryNativeCode ];
           };
         };
       });
@@ -58,8 +63,7 @@
       nixosModules.default = import ./nix/module.nix;
       nixosModules.sshChat = self.nixosModules.default;
 
-      # Dev shell for contributors who build from source locally.
-      # Deployment must use packages.* (precompiled), not this.
+      # Dev shell for local source builds only. Deployments must use packages.*.
       devShells = forAllSystems ({ pkgs, ... }: {
         default = pkgs.mkShell {
           packages = with pkgs; [
