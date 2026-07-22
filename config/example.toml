@@ -1,0 +1,37 @@
+[server]
+listen = "0.0.0.0:2222"
+database = "/var/lib/ssh-chat/chat.sqlite"
+host_key = "/var/lib/ssh-chat/ssh_host_ed25519_key"
+history_page_size = 100
+
+[chat]
+room_name = "Green Storm Chat"
+maximum_message_bytes = 8000
+typing_timeout_seconds = 3
+sftp_host = "chat.green-storm.site"
+
+[files]
+directory = "/var/lib/ssh-chat/files"
+temporary_directory = "/var/lib/ssh-chat/uploads-tmp"
+maximum_file_size_bytes = 262144000
+maximum_total_storage_bytes = 21474836480
+
+[limits]
+maximum_message_bytes = 8000
+messages_per_10_seconds = 10
+typing_events_per_second = 2
+maximum_sessions_per_user = 3
+maximum_sessions_per_ip = 10
+maximum_concurrent_uploads_per_user = 2
+authentication_timeout_seconds = 20
+
+# Replace public_key values with allowlisted OpenSSH public keys.
+[[users]]
+username = "green"
+display_name = "green"
+public_key = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIREPLACE_WITH_YOUR_PUBLIC_KEY green@example"
+
+[[users]]
+username = "alice"
+display_name = "Alice"
+public_key = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIREPLACE_WITH_ANOTHER_PUBLIC_KEY alice@example"

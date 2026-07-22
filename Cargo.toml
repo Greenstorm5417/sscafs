@@ -1,0 +1,42 @@
+[package]
+name = "sscafs"
+version = "1.0.0"
+edition = "2021"
+description = "sscafs — simple SSH chat and file server"
+license = "MIT"
+authors = ["Green Storm"]
+repository = "https://github.com/Greenstorm5417/sscafs"
+readme = "README.md"
+rust-version = "1.85"
+
+[[bin]]
+name = "ssh-chat-server"
+path = "src/main.rs"
+
+[dependencies]
+anyhow = "1.0.104"
+bytes = "1.12.1"
+chrono = { version = "0.4.45", default-features = false, features = ["clock", "std"] }
+clap = { version = "4.6.4", features = ["derive"] }
+futures = "0.3.33"
+hex = "0.4.3"
+mime_guess = "2.0.5"
+ratatui = { version = "0.30.2", default-features = false }
+russh = { version = "0.62.3", default-features = false, features = ["flate2", "ring"] }
+russh-sftp = "2.3.0"
+serde = { version = "1.0.229", features = ["derive"] }
+sha2 = "0.11.0"
+sqlx = { version = "0.9.0", default-features = false, features = ["runtime-tokio", "sqlite", "migrate", "macros"] }
+thiserror = "2.0.19"
+tokio = { version = "1.53.1", features = ["full"] }
+toml = "1.1.3"
+tracing = "0.1.44"
+tracing-subscriber = { version = "0.3.23", features = ["env-filter"] }
+unicode-segmentation = "1.13.3"
+unicode-width = "0.2.2"
+uuid = { version = "1.24.0", features = ["v4"] }
+
+[profile.release]
+lto = true
+codegen-units = 1
+strip = true

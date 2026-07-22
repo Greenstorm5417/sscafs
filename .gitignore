@@ -1,0 +1,12 @@
+/target
+**/*.rs.bk
+.idea/
+.vscode/
+*.swp
+/data/
+/tmp-sscafs/
+.env
+Cargo.lock.bak
+result
+result-*
+.direnv/
